@@ -1,0 +1,52 @@
+:root {
+  --bg-cream: #F8F6F2;
+  --surface: #FFFFFF;
+  --ink: #1C1F26;
+  --muted: #5E6472;
+  --accent: #8C5E3C;
+  --accent-dark: #6D472B;
+  --border: #E5E0D8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -8px rgba(28, 31, 38, 0.12);
+}
+
+.drawer-backdrop {
+  transition: opacity 0.25s ease;
+}
+
+.toast-enter {
+  animation: slideUpToast 0.25s ease-out forwards;
+}
+
+@keyframes slideUpToast {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
