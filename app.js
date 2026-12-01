@@ -29,6 +29,16 @@ function saveCart() {
   } catch (_) {}
 }
 
+function switchView(viewName) {
+  const front = document.getElementById("frontPageView");
+  const search = document.getElementById("searchPageView");
+  if (!front || !search) return;
+  const showSearch = viewName === "search";
+  front.classList.toggle("hidden", showSearch);
+  search.classList.toggle("hidden", !showSearch);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function showToast(message) {
   const container = document.getElementById("toastContainer");
   if (!container) return;
@@ -309,6 +319,21 @@ async function openDatabaseModal() {
 }
 
 async function init() {
+  if (document.getElementById("frontPageView") && document.getElementById("searchPageView")) {
+    document.querySelectorAll("[data-nav-view]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const targetView = link.getAttribute("data-nav-view");
+        if (targetView === "search") {
+          e.preventDefault();
+          switchView("search");
+          const si = document.getElementById("searchInput");
+          if (si) si.focus();
+        } else if (targetView === "home") {
+          switchView("home");
+        }
+      });
+    });
+  }
   if (window.lucide) window.lucide.createIcons();
 
   const dbStatus = await FragrantVagrantsDB.init();

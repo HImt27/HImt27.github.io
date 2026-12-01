@@ -1,3 +1,10 @@
+// Paste your groupmate's Supabase credentials from search.js below to enable live Supabase queries.
+// When left empty, FragrantVagrantsDB automatically uses browser IndexedDB so the site works offline/out-of-the-box.
+const SUPABASE_CONFIG = {
+  url: "", // e.g. "https://YOUR_PROJECT_ID.supabase.co"
+  anonKey: "" // e.g. "YOUR_SUPABASE_ANON_KEY"
+};
+
 const SEED_PRODUCTS = [
   {
     id: "fv-01",
@@ -134,11 +141,30 @@ const FragrantVagrantsDB = (() => {
   const DB_NAME = "FragrantVagrantsDB";
   const DB_VERSION = 1;
   let dbInstance = null;
+  let supabaseClient = null;
   let memoryFallback = {
     products: [...SEED_PRODUCTS],
     customers: [],
     orders: []
   };
+
+  function initSupabase() {
+    if (
+      SUPABASE_CONFIG.url &&
+      SUPABASE_CONFIG.anonKey &&
+      typeof window !== "undefined" &&
+      window.supabase &&
+      typeof window.supabase.createClient === "function"
+    ) {
+      try {
+        supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+        return true;
+      } catch (_) {
+        supabaseClient = null;
+      }
+    }
+    return false;
+  }
 
   function openIDB() {
     return new Promise((resolve) => {
@@ -197,6 +223,7 @@ const FragrantVagrantsDB = (() => {
   }
 
   async function init() {
+    const hasSupabase = initSupabase();
     dbInstance = await openIDB();
     const existing = await txAll("products");
     if (existing.length === 0) {
@@ -204,10 +231,38 @@ const FragrantVagrantsDB = (() => {
         await txPut("products", p);
       }
     }
-    return { engine: dbInstance ? "IndexedDB" : "In-Memory Store" };
+    return {
+      engine: hasSupabase
+        ? "Supabase (PostgreSQL)"
+        : dbInstance
+        ? "IndexedDB (Supabase-ready)"
+        : "In-Memory Store"
+    };
   }
 
   async function searchProducts({ query = "", category = "All", family = "All" } = {}) {
+    if (supabaseClient) {
+      try {
+        let qBuilder = supabaseClient.from("products").select("*");
+        if (category !== "All") qBuilder = qBuilder.eq("category", category);
+        if (family !== "All") qBuilder = qBuilder.eq("family", family);
+        const q = query.trim();
+        if (q) {
+          qBuilder = qBuilder.or(`name.ilike.%${q}%,description.ilike.%${q}%,category.ilike.%${q}%`);
+        }
+        const { data, error } = await qBuilder;
+        if (!error && Array.isArray(data)) {
+          return data.map((row) => ({
+            ...row,
+            notes: Array.isArray(row.notes) ? row.notes : [],
+            reviews: Array.isArray(row.reviews) ? row.reviews : [],
+            rating: Number(row.rating || 4.8),
+            reviewCount: Number(row.review_count || row.reviewCount || 0)
+          }));
+        }
+      } catch (_) {}
+    }
+
     const all = await txAll("products");
     const q = query.trim().toLowerCase();
     return all.filter((p) => {
@@ -225,15 +280,30 @@ const FragrantVagrantsDB = (() => {
   }
 
   async function getProductById(id) {
+    if (supabaseClient) {
+      try {
+        const { data, error } = await supabaseClient.from("products").select("*").eq("id", id).single();
+        if (!error && data) return data;
+      } catch (_) {}
+    }
     const all = await txAll("products");
     return all.find((p) => p.id === id) || null;
   }
 
   async function saveCustomer(customer) {
-    const record = {
-      ...customer,
-      updatedAt: new Date().toISOString()
-    };
+    const record = { ...customer, updatedAt: new Date().toISOString() };
+    if (supabaseClient) {
+      try {
+        await supabaseClient.from("customers").upsert({
+          id: record.email,
+          full_name: record.fullName,
+          email: record.email,
+          address: record.address,
+          preferred_family: record.preferredFamily,
+          age_verified: Boolean(record.ageVerified)
+        });
+      } catch (_) {}
+    }
     await txPut("customers", record);
     try {
       localStorage.setItem("fv_active_customer_email", record.email);
@@ -258,18 +328,32 @@ const FragrantVagrantsDB = (() => {
       status: "PAID",
       ...order
     };
+    if (supabaseClient) {
+      try {
+        await supabaseClient.from("orders").insert({
+          id: record.id,
+          customer_email: record.customerEmail,
+          payment_method: record.paymentMethod,
+          subtotal: record.subtotal,
+          tax: record.tax,
+          total: record.total,
+          items_json: JSON.stringify(record.items || []),
+          status: record.status
+        });
+      } catch (_) {}
+    }
     await txPut("orders", record);
     return record;
   }
 
   async function getSnapshot() {
     const [products, customers, orders] = await Promise.all([
-      txAll("products"),
+      searchProducts({}),
       txAll("customers"),
       txAll("orders")
     ]);
     return {
-      engine: dbInstance ? "IndexedDB (Persistent)" : "In-Memory Fallback",
+      engine: supabaseClient ? "Supabase (PostgreSQL)" : dbInstance ? "IndexedDB (Supabase-ready)" : "In-Memory Fallback",
       products,
       customers,
       orders

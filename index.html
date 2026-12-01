@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fragrant Vagrants | Affordable Luxury Scented Goods & Sample Subscriptions</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -12,19 +13,25 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="antialiased">
-  <header class="sticky top-0 z-40 bg-[#F8F6F2]/90 backdrop-blur border-b border-[#E5E0D8]">
+  <header class="sticky top-0 z-40 bg-[#F8F6F2]/95 backdrop-blur border-b border-[#E5E0D8]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#home" class="flex items-center gap-2 shrink-0">
-        <span class="w-8 h-8 rounded-full bg-[#1C1F26] text-white flex items-center justify-center font-serif-display text-sm font-bold">FV</span>
-        <span class="font-serif-display text-lg font-bold tracking-tight text-[#1C1F26]">Fragrant Vagrants</span>
+      <a href="#home" data-nav-view="home" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/logo.png" alt="Fragrant Vagrants Logo" class="h-10 w-auto object-contain rounded-lg" />
       </a>
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#5E6472]">
-        <a href="#catalog" class="hover:text-[#1C1F26]">Shop All</a>
-        <a href="#subscriptions" class="hover:text-[#1C1F26]">Subscriptions</a>
-        <a href="#quiz" class="hover:text-[#1C1F26]">Scent Match</a>
-        <a href="#about" class="hover:text-[#1C1F26]">About Us</a>
+        <a href="search.html" data-nav-view="search" class="inline-flex items-center gap-1.5 text-[#1C1F26] font-semibold hover:text-[#8C5E3C]">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span>Search</span>
+        </a>
+        <a href="#subscriptions" data-nav-view="home" class="hover:text-[#1C1F26]">Subscriptions</a>
+        <a href="#quiz" data-nav-view="home" class="hover:text-[#1C1F26]">Scent Match</a>
+        <a href="#about" data-nav-view="home" class="hover:text-[#1C1F26]">About Us</a>
       </nav>
       <div class="flex items-center gap-2 sm:gap-3">
+        <a href="search.html" data-nav-view="search" class="md:hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-[#E5E0D8] text-[#1C1F26] text-xs font-medium">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span>Search</span>
+        </a>
         <button type="button" id="openDbBtn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E5E0D8] text-[#1C1F26] text-xs font-medium hover:bg-[#F1ECE4]">
           <i data-lucide="database" class="w-3.5 h-3.5 text-[#8C5E3C]"></i>
           <span>DB</span>
@@ -43,149 +50,163 @@
   </header>
 
   <main>
-    <section id="home" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-      <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-        <div>
-          <span class="inline-block text-xs font-semibold uppercase tracking-widest text-[#8C5E3C] mb-3">Unisex · Sample-First · Direct-to-Consumer</span>
-          <h1 class="font-serif-display text-4xl sm:text-5xl font-bold text-[#1C1F26] leading-tight mb-4">
-            Luxury-inspired scents without the luxury markup.
-          </h1>
-          <p class="text-base text-[#5E6472] leading-relaxed mb-6">
-            Explore perfumes, colognes, scented candles, deodorants, body oils, lotions, and shampoos from one storefront. Start with a $12.99 monthly sample box, rate what you love, and upgrade to full sizes with zero guesswork.
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <a href="#subscriptions" class="px-5 py-3 rounded-xl bg-[#8C5E3C] text-white text-sm font-semibold hover:bg-[#6D472B]">Start Sample Plan ($12.99/mo)</a>
-            <a href="#catalog" class="px-5 py-3 rounded-xl bg-white border border-[#E5E0D8] text-[#1C1F26] text-sm font-semibold hover:bg-[#F1ECE4]">Browse 7 Categories</a>
-          </div>
-          <div class="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-[#E5E0D8]">
-            <div>
-              <p class="text-xl font-bold text-[#1C1F26]">$12.99</p>
-              <p class="text-xs text-[#5E6472]">Monthly sample box</p>
+    <!-- FRONT PAGE VIEW -->
+    <div id="frontPageView">
+      <section id="home" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-widest text-[#8C5E3C] mb-3">Unisex · Sample-First · Direct-to-Consumer</span>
+            <h1 class="font-serif-display text-4xl sm:text-5xl font-bold text-[#1C1F26] leading-tight mb-4">
+              Luxury-inspired scents without the luxury markup.
+            </h1>
+            <p class="text-base text-[#5E6472] leading-relaxed mb-6">
+              Explore perfumes, colognes, scented candles, deodorants, body oils, lotions, and shampoos from one storefront. Start with a $12.99 monthly sample box, rate what you love, and upgrade to full sizes with zero guesswork.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a href="search.html" data-nav-view="search" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1C1F26] text-white text-sm font-semibold hover:bg-[#323744]">
+                <i data-lucide="search" class="w-4 h-4"></i>
+                <span>Search Products</span>
+              </a>
+              <a href="#subscriptions" class="px-5 py-3 rounded-xl bg-[#8C5E3C] text-white text-sm font-semibold hover:bg-[#6D472B]">Start Sample Plan ($12.99/mo)</a>
             </div>
-            <div>
-              <p class="text-xl font-bold text-[#1C1F26]">7</p>
-              <p class="text-xs text-[#5E6472]">Scented categories</p>
-            </div>
-            <div>
-              <p class="text-xl font-bold text-[#1C1F26]">IndexedDB</p>
-              <p class="text-xs text-[#5E6472]">Live browser database</p>
+            <div class="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-[#E5E0D8]">
+              <div>
+                <p class="text-xl font-bold text-[#1C1F26]">$12.99</p>
+                <p class="text-xs text-[#5E6472]">Monthly sample box</p>
+              </div>
+              <div>
+                <p class="text-xl font-bold text-[#1C1F26]">7</p>
+                <p class="text-xs text-[#5E6472]">Scented categories</p>
+              </div>
+              <div>
+                <p class="text-xl font-bold text-[#1C1F26]">Supabase</p>
+                <p class="text-xs text-[#5E6472]">Database-ready search</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="rounded-3xl overflow-hidden border border-[#E5E0D8] shadow-sm bg-white">
-          <img src="assets/hero.jpg" alt="Fragrant Vagrants minimalist glass perfume and cologne bottles" class="w-full h-auto object-cover" />
-        </div>
-      </div>
-    </section>
-
-    <section id="catalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-[#E5E0D8]">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-widest text-[#8C5E3C]">Database-Backed Catalog</span>
-          <h2 class="font-serif-display text-3xl font-bold text-[#1C1F26] mt-1">Explore All Scented Goods</h2>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <div class="relative">
-            <input id="searchInput" type="search" placeholder="Search DB by scent, note, or category..." class="w-64 max-w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-[#E5E0D8] text-sm focus:outline-none focus:border-[#8C5E3C]" />
-            <i data-lucide="search" class="w-4 h-4 text-[#5E6472] absolute left-3 top-2.5"></i>
+          <div class="rounded-3xl overflow-hidden border border-[#E5E0D8] shadow-sm bg-white">
+            <img src="assets/hero.jpg" alt="Fragrant Vagrants minimalist glass perfume and cologne bottles" class="w-full h-auto object-cover" />
           </div>
-          <select id="familySelect" aria-label="Filter by scent family" class="px-3 py-2 rounded-xl bg-white border border-[#E5E0D8] text-sm text-[#1C1F26] focus:outline-none focus:border-[#8C5E3C]">
-            <option value="All">All Scent Families</option>
-            <option value="Woody">Woody</option>
-            <option value="Citrus">Citrus</option>
-            <option value="Floral">Floral</option>
-            <option value="Gourmand">Gourmand</option>
-            <option value="Fresh">Fresh</option>
-          </select>
         </div>
-      </div>
+      </section>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div id="categoryFilters" class="flex flex-wrap gap-2">
-          <button type="button" data-category="All" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1C1F26] text-white">All</button>
-          <button type="button" data-category="Perfumes" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Perfumes</button>
-          <button type="button" data-category="Colognes" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Colognes</button>
-          <button type="button" data-category="Scented Candles" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Scented Candles</button>
-          <button type="button" data-category="Deodorants" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Deodorants</button>
-          <button type="button" data-category="Body Oils" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Body Oils</button>
-          <button type="button" data-category="Lotions" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Lotions</button>
-          <button type="button" data-category="Shampoos" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Shampoos</button>
+      <section id="subscriptions" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-[#E5E0D8]">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 rounded-3xl overflow-hidden border border-[#E5E0D8] bg-white">
+            <img src="assets/discovery-set.jpg" alt="Fragrant Vagrants monthly sample vials, candle, and body oil" class="w-full h-auto object-cover" />
+          </div>
+          <div class="lg:col-span-7">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#8C5E3C]">Shopify-Powered Subscriptions</span>
+            <h2 class="font-serif-display text-3xl font-bold text-[#1C1F26] mt-1 mb-2">Try Before You Commit</h2>
+            <p class="text-sm text-[#5E6472] leading-relaxed mb-6">
+              Select your monthly sample tier. Cancel, skip, or swap scents anytime—and earn credits toward full-size bottles when you find your signature.
+            </p>
+            <div id="subscriptionPlans" class="grid sm:grid-cols-3 gap-4 mb-6"></div>
+            <button type="button" id="addSubscriptionBtn" class="px-6 py-3 rounded-xl bg-[#1C1F26] text-white text-sm font-semibold hover:bg-[#323744]">
+              Add Selected Plan to Bag
+            </button>
+          </div>
         </div>
-        <span id="catalogCount" class="text-xs font-medium text-[#5E6472]">8 products</span>
-      </div>
+      </section>
 
-      <div id="catalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-    </section>
-
-    <section id="subscriptions" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-[#E5E0D8]">
-      <div class="grid lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-5 rounded-3xl overflow-hidden border border-[#E5E0D8] bg-white">
-          <img src="assets/discovery-set.jpg" alt="Fragrant Vagrants monthly sample vials, candle, and body oil" class="w-full h-auto object-cover" />
+      <section id="quiz" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-[#E5E0D8]">
+        <div class="bg-white rounded-3xl border border-[#E5E0D8] p-6 sm:p-8 grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#8C5E3C]">Personalized Recommendations</span>
+            <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#1C1F26] mt-1 mb-2">Find Your Next Signature Scent</h2>
+            <p class="text-sm text-[#5E6472] leading-relaxed mb-5">
+              Our recommendation engine queries your saved customer profile and product database to suggest sample vials and full-size matches.
+            </p>
+            <label for="quizFamilySelect" class="block text-xs font-semibold uppercase tracking-wider text-[#5E6472] mb-2">Choose Your Preferred Scent Profile</label>
+            <select id="quizFamilySelect" class="w-full sm:w-72 px-3.5 py-2.5 rounded-xl bg-[#F8F6F2] border border-[#E5E0D8] text-sm font-medium text-[#1C1F26]">
+              <option value="Woody">Warm &amp; Woody (Sandalwood, Cedar, Hinoki)</option>
+              <option value="Citrus">Bright &amp; Citrus (Bergamot, Neroli, Sea Salt)</option>
+              <option value="Floral">Earthy Floral (Black Fig, Iris, Oakmoss)</option>
+              <option value="Gourmand">Sweet &amp; Cozy (Vanilla, Honey, Tonka)</option>
+              <option value="Fresh">Crisp &amp; Herbal (Eucalyptus, Vetiver, Sage)</option>
+            </select>
+          </div>
+          <div id="quizRecommendations" class="space-y-3"></div>
         </div>
-        <div class="lg:col-span-7">
-          <span class="text-xs font-semibold uppercase tracking-widest text-[#8C5E3C]">Shopify-Powered Subscriptions</span>
-          <h2 class="font-serif-display text-3xl font-bold text-[#1C1F26] mt-1 mb-2">Try Before You Commit</h2>
-          <p class="text-sm text-[#5E6472] leading-relaxed mb-6">
-            Select your monthly sample tier. Cancel, skip, or swap scents anytime—and earn credits toward full-size bottles when you find your signature.
-          </p>
-          <div id="subscriptionPlans" class="grid sm:grid-cols-3 gap-4 mb-6"></div>
-          <button type="button" id="addSubscriptionBtn" class="px-6 py-3 rounded-xl bg-[#1C1F26] text-white text-sm font-semibold hover:bg-[#323744]">
-            Add Selected Plan to Bag
-          </button>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="quiz" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-[#E5E0D8]">
-      <div class="bg-white rounded-3xl border border-[#E5E0D8] p-6 sm:p-8 grid lg:grid-cols-2 gap-8 items-center">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-widest text-[#8C5E3C]">Personalized Recommendations</span>
-          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#1C1F26] mt-1 mb-2">Find Your Next Signature Scent</h2>
-          <p class="text-sm text-[#5E6472] leading-relaxed mb-5">
-            Our recommendation engine queries your saved customer profile and product database to suggest sample vials and full-size matches.
-          </p>
-          <label for="quizFamilySelect" class="block text-xs font-semibold uppercase tracking-wider text-[#5E6472] mb-2">Choose Your Preferred Scent Profile</label>
-          <select id="quizFamilySelect" class="w-full sm:w-72 px-3.5 py-2.5 rounded-xl bg-[#F8F6F2] border border-[#E5E0D8] text-sm font-medium text-[#1C1F26]">
-            <option value="Woody">Warm &amp; Woody (Sandalwood, Cedar, Hinoki)</option>
-            <option value="Citrus">Bright &amp; Citrus (Bergamot, Neroli, Sea Salt)</option>
-            <option value="Floral">Earthy Floral (Black Fig, Iris, Oakmoss)</option>
-            <option value="Gourmand">Sweet &amp; Cozy (Vanilla, Honey, Tonka)</option>
-            <option value="Fresh">Crisp &amp; Herbal (Eucalyptus, Vetiver, Sage)</option>
-          </select>
+      <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-[#E5E0D8]">
+        <div class="grid lg:grid-cols-2 gap-8 mb-10">
+          <div class="bg-white rounded-2xl border border-[#E5E0D8] p-6">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#8C5E3C]">Our Mission</span>
+            <h3 class="font-serif-display text-2xl font-bold text-[#1C1F26] mt-1 mb-3">Personalizable, Transparent Fragrance</h3>
+            <p class="text-sm text-[#3F4451] leading-relaxed">
+              Delivering high-quality, personalizable scented products at transparent, affordable prices. Our sample-driven subscription packages let a diverse, unisex audience explore scents online before committing to full-size bottles.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl border border-[#E5E0D8] p-6">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#8C5E3C]">Our Vision</span>
+            <h3 class="font-serif-display text-2xl font-bold text-[#1C1F26] mt-1 mb-3">From US Launch to Global Discovery</h3>
+            <p class="text-sm text-[#3F4451] leading-relaxed">
+              We aim to become the go-to digital marketplace for quality scented goods—connecting discovery on TikTok and Instagram with personalized recommendations and low-risk monthly sampling.
+            </p>
+          </div>
         </div>
-        <div id="quizRecommendations" class="space-y-3"></div>
-      </div>
-    </section>
 
-    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-[#E5E0D8]">
-      <div class="grid lg:grid-cols-2 gap-8 mb-10">
         <div class="bg-white rounded-2xl border border-[#E5E0D8] p-6">
-          <span class="text-xs font-semibold uppercase tracking-widest text-[#8C5E3C]">Our Mission</span>
-          <h3 class="font-serif-display text-2xl font-bold text-[#1C1F26] mt-1 mb-3">Personalizable, Transparent Fragrance</h3>
-          <p class="text-sm text-[#3F4451] leading-relaxed">
-            Delivering high-quality, personalizable scented products at transparent, affordable prices. Our sample-driven subscription packages let a diverse, unisex audience explore scents online before committing to full-size bottles.
-          </p>
+          <h3 class="font-serif-display text-xl font-bold text-[#1C1F26] mb-4">Project Team — Newark, NJ</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-sm">
+            <div class="p-3 rounded-xl bg-[#F8F6F2]"><p class="font-semibold text-[#1C1F26]">Adrian Mieles</p><p class="text-xs text-[#5E6472]">Lead Strategist</p></div>
+            <div class="p-3 rounded-xl bg-[#F8F6F2]"><p class="font-semibold text-[#1C1F26]">Evan Miller</p><p class="text-xs text-[#5E6472]">Project Lead</p></div>
+            <div class="p-3 rounded-xl bg-[#F8F6F2]"><p class="font-semibold text-[#1C1F26]">Hamza Imtiaz</p><p class="text-xs text-[#5E6472]">Platform Lead</p></div>
+            <div class="p-3 rounded-xl bg-[#F8F6F2]"><p class="font-semibold text-[#1C1F26]">Kaden Tilton</p><p class="text-xs text-[#5E6472]">Systems Lead</p></div>
+            <div class="p-3 rounded-xl bg-[#F8F6F2]"><p class="font-semibold text-[#1C1F26]">Madiagne Seck</p><p class="text-xs text-[#5E6472]">Marketing Lead</p></div>
+          </div>
         </div>
-        <div class="bg-white rounded-2xl border border-[#E5E0D8] p-6">
-          <span class="text-xs font-semibold uppercase tracking-widest text-[#8C5E3C]">Our Vision</span>
-          <h3 class="font-serif-display text-2xl font-bold text-[#1C1F26] mt-1 mb-3">From US Launch to Global Discovery</h3>
-          <p class="text-sm text-[#3F4451] leading-relaxed">
-            We aim to become the go-to digital marketplace for quality scented goods—connecting discovery on TikTok and Instagram with personalized recommendations and low-risk monthly sampling.
-          </p>
-        </div>
-      </div>
+      </section>
+    </div>
 
-      <div class="bg-white rounded-2xl border border-[#E5E0D8] p-6">
-        <h3 class="font-serif-display text-xl font-bold text-[#1C1F26] mb-4">Project Team — Newark, NJ</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-sm">
-          <div class="p-3 rounded-xl bg-[#F8F6F2]"><p class="font-semibold text-[#1C1F26]">Adrian Mieles</p><p class="text-xs text-[#5E6472]">Lead Strategist</p></div>
-          <div class="p-3 rounded-xl bg-[#F8F6F2]"><p class="font-semibold text-[#1C1F26]">Evan Miller</p><p class="text-xs text-[#5E6472]">Project Lead</p></div>
-          <div class="p-3 rounded-xl bg-[#F8F6F2]"><p class="font-semibold text-[#1C1F26]">Hamza Imtiaz</p><p class="text-xs text-[#5E6472]">Platform Lead</p></div>
-          <div class="p-3 rounded-xl bg-[#F8F6F2]"><p class="font-semibold text-[#1C1F26]">Kaden Tilton</p><p class="text-xs text-[#5E6472]">Systems Lead</p></div>
-          <div class="p-3 rounded-xl bg-[#F8F6F2]"><p class="font-semibold text-[#1C1F26]">Madiagne Seck</p><p class="text-xs text-[#5E6472]">Marketing Lead</p></div>
+    <!-- DEDICATED SEARCH PAGE VIEW (shown when clicking Search in single-file Canvas; dedicated search.html in GitHub Pages) -->
+    <div id="searchPageView" class="hidden">
+      <section id="catalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <div class="mb-6">
+          <a href="#home" data-nav-view="home" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8C5E3C] hover:underline mb-3">
+            <span>← Back to Front Page</span>
+          </a>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-[#8C5E3C]">Database-Backed Search</span>
+              <h2 class="font-serif-display text-3xl font-bold text-[#1C1F26] mt-1">Search Fragrant Vagrants Catalog</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="relative">
+                <input id="searchInput" type="search" placeholder="Search DB by scent, note, or category..." class="w-64 max-w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-[#E5E0D8] text-sm focus:outline-none focus:border-[#8C5E3C]" />
+                <i data-lucide="search" class="w-4 h-4 text-[#5E6472] absolute left-3 top-2.5"></i>
+              </div>
+              <select id="familySelect" aria-label="Filter by scent family" class="px-3 py-2 rounded-xl bg-white border border-[#E5E0D8] text-sm text-[#1C1F26] focus:outline-none focus:border-[#8C5E3C]">
+                <option value="All">All Scent Families</option>
+                <option value="Woody">Woody</option>
+                <option value="Citrus">Citrus</option>
+                <option value="Floral">Floral</option>
+                <option value="Gourmand">Gourmand</option>
+                <option value="Fresh">Fresh</option>
+              </select>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div id="categoryFilters" class="flex flex-wrap gap-2">
+            <button type="button" data-category="All" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1C1F26] text-white">All</button>
+            <button type="button" data-category="Perfumes" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Perfumes</button>
+            <button type="button" data-category="Colognes" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Colognes</button>
+            <button type="button" data-category="Scented Candles" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Scented Candles</button>
+            <button type="button" data-category="Deodorants" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Deodorants</button>
+            <button type="button" data-category="Body Oils" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Body Oils</button>
+            <button type="button" data-category="Lotions" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Lotions</button>
+            <button type="button" data-category="Shampoos" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D8] text-[#5E6472] hover:text-[#1C1F26]">Shampoos</button>
+          </div>
+          <span id="catalogCount" class="text-xs font-medium text-[#5E6472]">8 products</span>
+        </div>
+
+        <div id="catalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </section>
+    </div>
 
     <footer class="bg-[#1C1F26] text-white mt-8">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-3 gap-8">
@@ -193,7 +214,7 @@
           <p class="font-serif-display text-xl font-bold mb-2">Fragrant Vagrants</p>
           <p class="text-xs text-gray-300 leading-relaxed">
             150 Bleeker Street, Newark, NJ 07102<br />
-            fragrantvagrants@support.com · (551) 555-3234
+            support@fragrantvagrants.com · (551) 555-3234
           </p>
         </div>
         <div>
@@ -293,7 +314,6 @@
         <button type="submit" class="w-full py-3 rounded-xl bg-[#8C5E3C] text-white text-sm font-semibold hover:bg-[#6D472B]">
           Pay &amp; Save Order to Database
         </button>
-        <p class="text-[11px] text-center text-[#5E6472]">Client-side payment simulation for GitHub Pages; orders are saved in IndexedDB.</p>
       </form>
     </div>
   </div>
@@ -361,11 +381,11 @@
       <h3 class="font-serif-display text-2xl font-bold text-[#1C1F26] mb-3">Terms, Privacy, Billing, Returns &amp; Shipping</h3>
 
       <div id="legalTabs" class="flex flex-wrap gap-1.5 border-b border-[#E5E0D8] pb-3 mb-4">
-        <button type="button" data-legal-tab="tos" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1C1F26] text-white">1. Terms of Service</button>
-        <button type="button" data-legal-tab="privacy" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8F6F2] text-[#5E6472] hover:text-[#1C1F26]">2. Privacy Policy</button>
-        <button type="button" data-legal-tab="billing" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8F6F2] text-[#5E6472] hover:text-[#1C1F26]">3. Subscriptions &amp; Billing</button>
-        <button type="button" data-legal-tab="returns" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8F6F2] text-[#5E6472] hover:text-[#1C1F26]">4. Returns &amp; Refunds</button>
-        <button type="button" data-legal-tab="shipping" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8F6F2] text-[#5E6472] hover:text-[#1C1F26]">5. Shipping &amp; Promos</button>
+        <button type="button" data-legal-tab="tos" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1C1F26] text-white cursor-pointer">1. Terms of Service</button>
+        <button type="button" data-legal-tab="privacy" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8F6F2] text-[#5E6472] hover:text-[#1C1F26] cursor-pointer">2. Privacy Policy</button>
+        <button type="button" data-legal-tab="billing" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8F6F2] text-[#5E6472] hover:text-[#1C1F26] cursor-pointer">3. Subscriptions &amp; Billing</button>
+        <button type="button" data-legal-tab="returns" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8F6F2] text-[#5E6472] hover:text-[#1C1F26] cursor-pointer">4. Returns &amp; Refunds</button>
+        <button type="button" data-legal-tab="shipping" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8F6F2] text-[#5E6472] hover:text-[#1C1F26] cursor-pointer">5. Shipping &amp; Promos</button>
       </div>
 
       <div class="overflow-y-auto pr-1 space-y-4 text-sm text-[#3F4451] leading-relaxed">
