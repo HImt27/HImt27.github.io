@@ -1,4 +1,9 @@
-const supabaseClient = window.supabase.createClient('https://jlewbnvfqaohvgipswbo.supabase.co/', 'sb_publishable_XwXM-Uzaife7dzW262zdKA_TNsUN9GQ');
+// Paste your groupmate's Supabase credentials from search.js below to enable live Supabase queries.
+// When left empty, FragrantVagrantsDB automatically uses browser IndexedDB so the site works offline/out-of-the-box.
+const SUPABASE_CONFIG = {
+  url: "", // e.g. "https://YOUR_PROJECT_ID.supabase.co"
+  anonKey: "" // e.g. "YOUR_SUPABASE_ANON_KEY"
+};
 
 const SEED_PRODUCTS = [
   {
