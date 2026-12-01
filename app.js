@@ -1,135 +1,3 @@
-const PRODUCTS = [
-  {
-    id: "fv-01",
-    name: "Amber Santal Reserve",
-    category: "Perfumes",
-    family: "Woody",
-    price: 48,
-    sampleIncluded: true,
-    size: "50 mL Eau de Parfum",
-    rating: 4.9,
-    reviewCount: 142,
-    notes: ["Australian Sandalwood", "Warm Amber", "Cardamom"],
-    description: "A warm, unisex skin-scent balancing creamy sandalwood with spiced cardamom and golden amber.",
-    reviews: [
-      { author: "Maya R.", rating: 5, text: "Got this in my first sample box and immediately ordered the full bottle." },
-      { author: "Jordan T.", rating: 5, text: "Smells like a $200 designer scent for under $50." }
-    ]
-  },
-  {
-    id: "fv-02",
-    name: "Bergamot Coast",
-    category: "Colognes",
-    family: "Citrus",
-    price: 44,
-    sampleIncluded: true,
-    size: "50 mL Cologne",
-    rating: 4.8,
-    reviewCount: 98,
-    notes: ["Calabrian Bergamot", "Sea Salt", "White Cedar"],
-    description: "Crisp coastal citrus layered over mineral sea salt and clean white cedarwood for everyday wear.",
-    reviews: [
-      { author: "Devon K.", rating: 5, text: "Fresh without being overpowering. Great for class and work." }
-    ]
-  },
-  {
-    id: "fv-03",
-    name: "Velvet Fig & Moss",
-    category: "Perfumes",
-    family: "Floral",
-    price: 52,
-    sampleIncluded: true,
-    size: "50 mL Eau de Parfum",
-    rating: 4.7,
-    reviewCount: 84,
-    notes: ["Black Fig", "Iris Petal", "Oakmoss"],
-    description: "Lush Mediterranean fig softened by powdery iris and earthy oakmoss.",
-    reviews: [
-      { author: "Elena S.", rating: 5, text: "Unique, cozy, and lasts all day on my jacket." }
-    ]
-  },
-  {
-    id: "fv-04",
-    name: "Smoked Vanilla & Cedar",
-    category: "Scented Candles",
-    family: "Gourmand",
-    price: 26,
-    sampleIncluded: false,
-    size: "8 oz Soy-Coconut Wax",
-    rating: 4.9,
-    reviewCount: 115,
-    notes: ["Madagascar Vanilla", "Charred Cedar", "Tonka Bean"],
-    description: "Hand-poured soy-coconut blend candle with a 50-hour clean burn and warm woody-vanilla throw.",
-    reviews: [
-      { author: "Chris M.", rating: 5, text: "Fills my entire apartment in 15 minutes." }
-    ]
-  },
-  {
-    id: "fv-05",
-    name: "Eucalyptus & Vetiver",
-    category: "Deodorants",
-    family: "Fresh",
-    price: 16,
-    sampleIncluded: false,
-    size: "2.6 oz Aluminum-Free Stick",
-    rating: 4.6,
-    reviewCount: 67,
-    notes: ["Crushed Eucalyptus", "Haitian Vetiver", "Sage"],
-    description: "Baking-soda-free botanical deodorant that neutralizes odor with crisp herbal freshness.",
-    reviews: [
-      { author: "Samira P.", rating: 5, text: "Zero irritation and pairs cleanly with my cologne." }
-    ]
-  },
-  {
-    id: "fv-06",
-    name: "Golden Neroli Elixir",
-    category: "Body Oils",
-    family: "Citrus",
-    price: 32,
-    sampleIncluded: true,
-    size: "100 mL Dry Body Oil",
-    rating: 4.8,
-    reviewCount: 73,
-    notes: ["Orange Blossom", "Sweet Almond", "White Musk"],
-    description: "Fast-absorbing dry body oil that locks in moisture and leaves a subtle citrus-musk glow.",
-    reviews: [
-      { author: "Nadia L.", rating: 5, text: "Layers under Amber Santal like a dream." }
-    ]
-  },
-  {
-    id: "fv-07",
-    name: "Oat & Honey Cashmere",
-    category: "Lotions",
-    family: "Gourmand",
-    price: 24,
-    sampleIncluded: false,
-    size: "250 mL Hydrating Lotion",
-    rating: 4.7,
-    reviewCount: 59,
-    notes: ["Colloidal Oat", "Wild Honey", "Cashmere Wood"],
-    description: "Rich daily body lotion formulated with shea butter and comforting warm honey notes.",
-    reviews: [
-      { author: "Taylor B.", rating: 5, text: "Super moisturizing and not greasy at all." }
-    ]
-  },
-  {
-    id: "fv-08",
-    name: "Rosemary & Hinoki",
-    category: "Shampoos",
-    family: "Woody",
-    price: 22,
-    sampleIncluded: false,
-    size: "300 mL Sulfate-Free",
-    rating: 4.8,
-    reviewCount: 64,
-    notes: ["Wild Rosemary", "Japanese Hinoki", "Peppermint"],
-    description: "Clarifying, sulfate-free daily shampoo that leaves hair light and subtly scented with hinoki wood.",
-    reviews: [
-      { author: "Alex V.", rating: 5, text: "Smells like a luxury spa every morning." }
-    ]
-  }
-];
-
 const SUBSCRIPTION_PLANS = [
   { id: "sub-1", name: "1-Scent Discovery Box", vials: 1, price: 12.99, badge: "Starter", desc: "One 8 mL travel atomizer (~120 sprays) per month + $5 full-size credit." },
   { id: "sub-2", name: "2-Scent Duo Box", vials: 2, price: 22.99, badge: "Most Popular", desc: "Two 8 mL atomizers per month + free US shipping & priority drops." },
@@ -142,9 +10,10 @@ const state = {
   search: "",
   selectedPlanId: "sub-2",
   selectedQuizFamily: "Woody",
-  selectedQuizOccasion: "Everyday",
   cart: [],
-  activeProductId: null
+  customer: null,
+  paymentMethod: "card",
+  dbEngine: "IndexedDB"
 };
 
 try {
@@ -167,9 +36,7 @@ function showToast(message) {
   el.className = "toast-enter bg-[#1C1F26] text-white text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2";
   el.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-[#D4A373]"></span><span>${message}</span>`;
   container.appendChild(el);
-  setTimeout(() => {
-    el.remove();
-  }, 3000);
+  setTimeout(() => el.remove(), 3200);
 }
 
 function addToCart(item) {
@@ -193,6 +60,13 @@ function updateCartQty(id, delta) {
   }
   saveCart();
   renderCart();
+}
+
+function getCartTotals() {
+  const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const tax = subtotal * 0.06625; // NJ sales tax
+  const total = subtotal + tax;
+  return { subtotal, tax, total };
 }
 
 function renderCart() {
@@ -220,24 +94,21 @@ function renderCart() {
     return;
   }
 
-  let subtotal = 0;
+  const { subtotal } = getCartTotals();
   listEl.innerHTML = state.cart
-    .map((item) => {
-      subtotal += item.price * item.qty;
-      return `
-        <div class="flex items-start justify-between gap-3 py-3 border-b border-[#E5E0D8]">
-          <div>
-            <p class="font-medium text-sm text-[#1C1F26]">${item.name}</p>
-            <p class="text-xs text-[#5E6472]">${item.meta || ""}</p>
-            <p class="text-xs font-semibold text-[#8C5E3C] mt-1">$${(item.price * item.qty).toFixed(2)}</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" data-cart-dec="${item.id}" class="w-7 h-7 rounded-lg border border-[#E5E0D8] text-sm font-medium hover:bg-[#F8F6F2]">-</button>
-            <span class="text-sm w-5 text-center">${item.qty}</span>
-            <button type="button" data-cart-inc="${item.id}" class="w-7 h-7 rounded-lg border border-[#E5E0D8] text-sm font-medium hover:bg-[#F8F6F2]">+</button>
-          </div>
-        </div>`;
-    })
+    .map((item) => `
+      <div class="flex items-start justify-between gap-3 py-3 border-b border-[#E5E0D8]">
+        <div>
+          <p class="font-medium text-sm text-[#1C1F26]">${item.name}</p>
+          <p class="text-xs text-[#5E6472]">${item.meta || ""}</p>
+          <p class="text-xs font-semibold text-[#8C5E3C] mt-1">$${(item.price * item.qty).toFixed(2)}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" data-cart-dec="${item.id}" class="w-7 h-7 rounded-lg border border-[#E5E0D8] text-sm font-medium hover:bg-[#F8F6F2]">-</button>
+          <span class="text-sm w-5 text-center">${item.qty}</span>
+          <button type="button" data-cart-inc="${item.id}" class="w-7 h-7 rounded-lg border border-[#E5E0D8] text-sm font-medium hover:bg-[#F8F6F2]">+</button>
+        </div>
+      </div>`)
     .join("");
 
   subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
@@ -245,30 +116,23 @@ function renderCart() {
   checkoutBtn.classList.remove("opacity-50", "cursor-not-allowed");
 }
 
-function renderCatalog() {
+async function renderCatalog() {
   const grid = document.getElementById("catalogGrid");
   const countLabel = document.getElementById("catalogCount");
   if (!grid || !countLabel) return;
 
-  const q = state.search.trim().toLowerCase();
-  const filtered = PRODUCTS.filter((p) => {
-    const matchCat = state.category === "All" || p.category === state.category;
-    const matchFam = state.family === "All" || p.family === state.family;
-    const matchQuery =
-      !q ||
-      p.name.toLowerCase().includes(q) ||
-      p.category.toLowerCase().includes(q) ||
-      p.family.toLowerCase().includes(q) ||
-      p.notes.some((n) => n.toLowerCase().includes(q));
-    return matchCat && matchFam && matchQuery;
+  const filtered = await FragrantVagrantsDB.searchProducts({
+    query: state.search,
+    category: state.category,
+    family: state.family
   });
 
-  countLabel.textContent = `${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+  countLabel.textContent = `${filtered.length} product${filtered.length === 1 ? "" : "s"} (from ${state.dbEngine})`;
 
   if (filtered.length === 0) {
     grid.innerHTML = `
       <div class="col-span-full bg-white rounded-2xl border border-[#E5E0D8] p-10 text-center">
-        <p class="font-semibold text-[#1C1F26] mb-1">No matching scents found</p>
+        <p class="font-semibold text-[#1C1F26] mb-1">No matching scents found in database</p>
         <p class="text-sm text-[#5E6472] mb-4">Try clearing your search or switching category filters.</p>
         <button type="button" id="resetFiltersBtn" class="px-4 py-2 rounded-xl bg-[#1C1F26] text-white text-sm font-medium hover:bg-[#323744]">Reset Filters</button>
       </div>`;
@@ -276,8 +140,7 @@ function renderCatalog() {
   }
 
   grid.innerHTML = filtered
-    .map(
-      (p) => `
+    .map((p) => `
       <article class="card-hover bg-white rounded-2xl border border-[#E5E0D8] p-5 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
@@ -301,8 +164,7 @@ function renderCatalog() {
             <button type="button" data-add-product="${p.id}" class="px-3.5 py-2 rounded-xl bg-[#1C1F26] text-white text-xs font-medium hover:bg-[#323744]">Add</button>
           </div>
         </div>
-      </article>`
-    )
+      </article>`)
     .join("");
 }
 
@@ -327,14 +189,14 @@ function renderSubscriptionPlans() {
   }).join("");
 }
 
-function renderRecommendations() {
+async function renderRecommendations() {
   const container = document.getElementById("quizRecommendations");
   if (!container) return;
 
-  const matches = PRODUCTS.filter((p) => p.family === state.selectedQuizFamily || p.sampleIncluded).slice(0, 3);
-  container.innerHTML = matches
-    .map(
-      (p) => `
+  const matches = (await FragrantVagrantsDB.searchProducts({ family: state.selectedQuizFamily })).slice(0, 3);
+  const display = matches.length > 0 ? matches : (await FragrantVagrantsDB.searchProducts({})).slice(0, 3);
+  container.innerHTML = display
+    .map((p) => `
       <div class="bg-white rounded-xl border border-[#E5E0D8] p-4 flex items-center justify-between gap-3">
         <div>
           <p class="text-xs font-medium text-[#8C5E3C]">${p.family} · ${p.category}</p>
@@ -342,18 +204,16 @@ function renderRecommendations() {
           <p class="text-xs text-[#5E6472]">${p.notes.join(" · ")}</p>
         </div>
         <button type="button" data-add-product="${p.id}" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#1C1F26] text-white text-xs font-medium hover:bg-[#323744]">Add ($${p.price})</button>
-      </div>`
-    )
+      </div>`)
     .join("");
 }
 
-function openProductModal(productId) {
-  const p = PRODUCTS.find((item) => item.id === productId);
+async function openProductModal(productId) {
+  const p = await FragrantVagrantsDB.getProductById(productId);
   const modal = document.getElementById("productModal");
   const body = document.getElementById("productModalBody");
   if (!p || !modal || !body) return;
 
-  state.activeProductId = productId;
   body.innerHTML = `
     <div class="flex items-center justify-between gap-2 mb-2">
       <span class="text-xs font-semibold uppercase tracking-wider text-[#8C5E3C]">${p.category} · ${p.family}</span>
@@ -371,15 +231,11 @@ function openProductModal(productId) {
     <div class="mb-5 border-t border-[#E5E0D8] pt-4">
       <p class="text-xs font-semibold uppercase tracking-wider text-[#5E6472] mb-2">Verified Customer Reviews</p>
       <div class="space-y-2.5">
-        ${p.reviews
-          .map(
-            (r) => `
+        ${p.reviews.map((r) => `
           <div class="bg-[#F8F6F2] rounded-xl p-3">
             <p class="text-xs font-semibold text-[#1C1F26]">${r.author} · ${"★".repeat(r.rating)}</p>
             <p class="text-xs text-[#3F4451] mt-1">"${r.text}"</p>
-          </div>`
-          )
-          .join("")}
+          </div>`).join("")}
       </div>
     </div>
     <div class="flex items-center justify-between pt-3 border-t border-[#E5E0D8]">
@@ -395,22 +251,73 @@ function openProductModal(productId) {
 }
 
 function toggleCartDrawer(open) {
-  const drawer = document.getElementById("cartDrawer");
-  if (!drawer) return;
-  drawer.classList.toggle("hidden", !open);
+  document.getElementById("cartDrawer")?.classList.toggle("hidden", !open);
 }
 
-function init() {
-  if (window.lucide) {
-    window.lucide.createIcons();
-  }
+function updateAccountBadge() {
+  const label = document.getElementById("accountBtnLabel");
+  if (!label) return;
+  label.textContent = state.customer ? state.customer.fullName.split(" ")[0] : "Account";
+}
 
-  renderCatalog();
+function openPaymentModal() {
+  if (state.cart.length === 0) return;
+  toggleCartDrawer(false);
+  const { subtotal, tax, total } = getCartTotals();
+  document.getElementById("paySubtotal").textContent = `$${subtotal.toFixed(2)}`;
+  document.getElementById("payTax").textContent = `$${tax.toFixed(2)}`;
+  document.getElementById("payTotal").textContent = `$${total.toFixed(2)}`;
+
+  if (state.customer) {
+    document.getElementById("payName").value = state.customer.fullName || "";
+    document.getElementById("payEmail").value = state.customer.email || "";
+    document.getElementById("payAddress").value = state.customer.address || "";
+  }
+  document.getElementById("paymentModal")?.classList.remove("hidden");
+}
+
+async function openDatabaseModal() {
+  const modal = document.getElementById("dbModal");
+  const body = document.getElementById("dbModalBody");
+  if (!modal || !body) return;
+  const snap = await FragrantVagrantsDB.getSnapshot();
+  body.innerHTML = `
+    <div class="flex items-center justify-between bg-[#F8F6F2] rounded-xl p-3 mb-4 text-xs">
+      <span class="font-semibold text-[#1C1F26]">Engine: ${snap.engine}</span>
+      <span class="text-[#5E6472]">${snap.products.length} Products · ${snap.customers.length} Customers · ${snap.orders.length} Orders</span>
+    </div>
+    <div class="space-y-4 text-xs">
+      <div>
+        <p class="font-semibold text-[#1C1F26] mb-1">Customers Table (${snap.customers.length})</p>
+        ${snap.customers.length === 0 ? `<p class="text-[#5E6472] italic">No customers saved yet. Use Account or Checkout to add one.</p>` : `
+          <div class="border border-[#E5E0D8] rounded-xl overflow-hidden">
+            ${snap.customers.map((c) => `<div class="p-2.5 border-b last:border-b-0 border-[#E5E0D8] flex justify-between"><span><strong>${c.fullName}</strong> (${c.email})</span><span class="text-[#8C5E3C]">${c.preferredFamily}</span></div>`).join("")}
+          </div>`}
+      </div>
+      <div>
+        <p class="font-semibold text-[#1C1F26] mb-1">Orders &amp; Payments Table (${snap.orders.length})</p>
+        ${snap.orders.length === 0 ? `<p class="text-[#5E6472] italic">No completed payments yet. Complete a checkout in your Bag.</p>` : `
+          <div class="border border-[#E5E0D8] rounded-xl overflow-hidden">
+            ${snap.orders.map((o) => `<div class="p-2.5 border-b last:border-b-0 border-[#E5E0D8] flex justify-between"><span><strong>${o.id}</strong> · ${o.customerEmail} (${o.paymentMethod})</span><span class="font-semibold text-[#1C1F26]">$${o.total.toFixed(2)}</span></div>`).join("")}
+          </div>`}
+      </div>
+    </div>`;
+  modal.classList.remove("hidden");
+}
+
+async function init() {
+  if (window.lucide) window.lucide.createIcons();
+
+  const dbStatus = await FragrantVagrantsDB.init();
+  state.dbEngine = dbStatus.engine;
+  state.customer = await FragrantVagrantsDB.getActiveCustomer();
+  updateAccountBadge();
+
+  await renderCatalog();
   renderSubscriptionPlans();
-  renderRecommendations();
+  await renderRecommendations();
   renderCart();
 
-  // Category filter buttons
   document.getElementById("categoryFilters")?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-category]");
     if (!btn) return;
@@ -424,28 +331,25 @@ function init() {
     renderCatalog();
   });
 
-  // Family filter
   document.getElementById("familySelect")?.addEventListener("change", (e) => {
     state.family = e.target.value;
     renderCatalog();
   });
 
-  // Search input
   document.getElementById("searchInput")?.addEventListener("input", (e) => {
     state.search = e.target.value;
     renderCatalog();
   });
 
-  // Catalog grid delegation
-  document.getElementById("catalogGrid")?.addEventListener("click", (e) => {
+  document.getElementById("catalogGrid")?.addEventListener("click", async (e) => {
     const viewBtn = e.target.closest("[data-view-product]");
     if (viewBtn) {
-      openProductModal(viewBtn.getAttribute("data-view-product"));
+      await openProductModal(viewBtn.getAttribute("data-view-product"));
       return;
     }
     const addBtn = e.target.closest("[data-add-product]");
     if (addBtn) {
-      const p = PRODUCTS.find((item) => item.id === addBtn.getAttribute("data-add-product"));
+      const p = await FragrantVagrantsDB.getProductById(addBtn.getAttribute("data-add-product"));
       if (p) addToCart({ id: p.id, name: p.name, price: p.price, meta: p.size });
       return;
     }
@@ -453,10 +357,8 @@ function init() {
       state.category = "All";
       state.family = "All";
       state.search = "";
-      const searchInput = document.getElementById("searchInput");
-      const familySelect = document.getElementById("familySelect");
-      if (searchInput) searchInput.value = "";
-      if (familySelect) familySelect.value = "All";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("familySelect").value = "All";
       document.querySelectorAll("[data-category]").forEach((el) => {
         const active = el.getAttribute("data-category") === "All";
         el.className = active
@@ -467,7 +369,6 @@ function init() {
     }
   });
 
-  // Subscription plan selection
   document.getElementById("subscriptionPlans")?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-select-plan]");
     if (!btn) return;
@@ -487,20 +388,19 @@ function init() {
     }
   });
 
-  // Quiz selectors
   document.getElementById("quizFamilySelect")?.addEventListener("change", (e) => {
     state.selectedQuizFamily = e.target.value;
     renderRecommendations();
   });
 
-  document.getElementById("quizRecommendations")?.addEventListener("click", (e) => {
+  document.getElementById("quizRecommendations")?.addEventListener("click", async (e) => {
     const addBtn = e.target.closest("[data-add-product]");
     if (!addBtn) return;
-    const p = PRODUCTS.find((item) => item.id === addBtn.getAttribute("data-add-product"));
+    const p = await FragrantVagrantsDB.getProductById(addBtn.getAttribute("data-add-product"));
     if (p) addToCart({ id: p.id, name: p.name, price: p.price, meta: p.size });
   });
 
-  // Cart drawer & actions
+  // Cart & Payment
   document.getElementById("openCartBtn")?.addEventListener("click", () => toggleCartDrawer(true));
   document.getElementById("closeCartBtn")?.addEventListener("click", () => toggleCartDrawer(false));
   document.getElementById("cartBackdrop")?.addEventListener("click", () => toggleCartDrawer(false));
@@ -512,15 +412,102 @@ function init() {
     if (inc) updateCartQty(inc.getAttribute("data-cart-inc"), 1);
   });
 
-  document.getElementById("checkoutBtn")?.addEventListener("click", () => {
+  document.getElementById("checkoutBtn")?.addEventListener("click", openPaymentModal);
+  document.getElementById("closePaymentModal")?.addEventListener("click", () => {
+    document.getElementById("paymentModal")?.classList.add("hidden");
+  });
+
+  document.querySelectorAll("[data-pay-method]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.paymentMethod = btn.getAttribute("data-pay-method");
+      document.querySelectorAll("[data-pay-method]").forEach((b) => {
+        const active = b.getAttribute("data-pay-method") === state.paymentMethod;
+        b.className = active
+          ? "flex-1 py-2 rounded-xl text-xs font-semibold bg-[#1C1F26] text-white"
+          : "flex-1 py-2 rounded-xl text-xs font-semibold bg-[#F8F6F2] text-[#5E6472] border border-[#E5E0D8]";
+      });
+      document.getElementById("cardFields")?.classList.toggle("hidden", state.paymentMethod !== "card");
+    });
+  });
+
+  document.getElementById("paymentForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fullName = document.getElementById("payName").value.trim();
+    const email = document.getElementById("payEmail").value.trim();
+    const address = document.getElementById("payAddress").value.trim();
+    const cardNum = document.getElementById("payCardNumber").value.replace(/\s+/g, "");
+
+    if (state.paymentMethod === "card" && cardNum.length < 12) {
+      showToast("Please enter a valid 12–16 digit test card number.");
+      return;
+    }
+
+    const customer = await FragrantVagrantsDB.saveCustomer({
+      fullName,
+      email,
+      address,
+      preferredFamily: state.selectedQuizFamily,
+      ageVerified: true
+    });
+    state.customer = customer;
+    updateAccountBadge();
+
+    const { subtotal, tax, total } = getCartTotals();
+    const order = await FragrantVagrantsDB.createOrder({
+      customerEmail: email,
+      customerName: fullName,
+      shippingAddress: address,
+      paymentMethod: state.paymentMethod === "card" ? `Card •••• ${cardNum.slice(-4)}` : "Shop Pay / Apple Pay",
+      subtotal,
+      tax,
+      total,
+      items: [...state.cart]
+    });
+
     state.cart = [];
     saveCart();
     renderCart();
-    toggleCartDrawer(false);
-    showToast("Demo Shopify checkout complete! Order confirmation sent.");
+    document.getElementById("paymentModal")?.classList.add("hidden");
+    showToast(`Payment approved! Order ${order.id} saved to database.`);
   });
 
-  // Modals
+  // Customer Account Modal
+  document.getElementById("openAccountBtn")?.addEventListener("click", () => {
+    if (state.customer) {
+      document.getElementById("accName").value = state.customer.fullName || "";
+      document.getElementById("accEmail").value = state.customer.email || "";
+      document.getElementById("accAddress").value = state.customer.address || "";
+      document.getElementById("accFamily").value = state.customer.preferredFamily || "Woody";
+    }
+    document.getElementById("accountModal")?.classList.remove("hidden");
+  });
+  document.getElementById("closeAccountModal")?.addEventListener("click", () => {
+    document.getElementById("accountModal")?.classList.add("hidden");
+  });
+  document.getElementById("accountForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const saved = await FragrantVagrantsDB.saveCustomer({
+      fullName: document.getElementById("accName").value.trim(),
+      email: document.getElementById("accEmail").value.trim(),
+      address: document.getElementById("accAddress").value.trim(),
+      preferredFamily: document.getElementById("accFamily").value,
+      ageVerified: true
+    });
+    state.customer = saved;
+    state.selectedQuizFamily = saved.preferredFamily;
+    document.getElementById("quizFamilySelect").value = saved.preferredFamily;
+    updateAccountBadge();
+    await renderRecommendations();
+    document.getElementById("accountModal")?.classList.add("hidden");
+    showToast(`Customer profile for ${saved.fullName} saved to database.`);
+  });
+
+  // DB Inspector & Legal & Product Modals
+  document.getElementById("openDbBtn")?.addEventListener("click", openDatabaseModal);
+  document.getElementById("openDbFooterBtn")?.addEventListener("click", openDatabaseModal);
+  document.getElementById("closeDbModal")?.addEventListener("click", () => {
+    document.getElementById("dbModal")?.classList.add("hidden");
+  });
   document.getElementById("closeProductModal")?.addEventListener("click", () => {
     document.getElementById("productModal")?.classList.add("hidden");
   });
@@ -531,7 +518,6 @@ function init() {
     document.getElementById("legalModal")?.classList.add("hidden");
   });
 
-  // Newsletter form
   document.getElementById("newsletterForm")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const input = document.getElementById("newsletterEmail");
