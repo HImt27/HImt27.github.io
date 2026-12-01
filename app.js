@@ -514,24 +514,32 @@ async function init() {
   document.getElementById("closeProductModal")?.addEventListener("click", () => {
     document.getElementById("productModal")?.classList.add("hidden");
   });
+  function selectLegalTab(target) {
+    document.querySelectorAll("[data-legal-tab]").forEach((el) => {
+      const active = el.getAttribute("data-legal-tab") === target;
+      el.className = active
+        ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1C1F26] text-white cursor-pointer"
+        : "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8F6F2] text-[#5E6472] hover:text-[#1C1F26] cursor-pointer";
+    });
+    document.querySelectorAll("[data-legal-panel]").forEach((panel) => {
+      const show = panel.getAttribute("data-legal-panel") === target;
+      panel.classList.toggle("hidden", !show);
+      panel.style.display = show ? "block" : "none";
+    });
+  }
+
   document.getElementById("openLegalModal")?.addEventListener("click", () => {
+    selectLegalTab("tos");
     document.getElementById("legalModal")?.classList.remove("hidden");
   });
   document.getElementById("closeLegalModal")?.addEventListener("click", () => {
     document.getElementById("legalModal")?.classList.add("hidden");
   });
-  document.getElementById("legalTabs")?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-legal-tab]");
-    if (!btn) return;
-    const target = btn.getAttribute("data-legal-tab");
-    document.querySelectorAll("[data-legal-tab]").forEach((el) => {
-      const active = el.getAttribute("data-legal-tab") === target;
-      el.className = active
-        ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1C1F26] text-white"
-        : "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8F6F2] text-[#5E6472] hover:text-[#1C1F26]";
-    });
-    document.querySelectorAll("[data-legal-panel]").forEach((panel) => {
-      panel.classList.toggle("hidden", panel.getAttribute("data-legal-panel") !== target);
+  document.querySelectorAll("[data-legal-tab]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      selectLegalTab(btn.getAttribute("data-legal-tab"));
     });
   });
 
@@ -545,4 +553,8 @@ async function init() {
   });
 }
 
-window.addEventListener("DOMContentLoaded", init);
+if (document.readyState === "loading") {
+  window.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
