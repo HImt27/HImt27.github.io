@@ -1,4 +1,4 @@
-https://cheesecakecreator.github.io/Website-Testing/fragrant-static/
+const supabaseClient = window.supabase.createClient('https://jlewbnvfqaohvgipswbo.supabase.co/', 'sb_publishable_XwXM-Uzaife7dzW262zdKA_TNsUN9GQ');
 
 const SEED_PRODUCTS = [
   {
