@@ -1,6 +1,7 @@
 <html lang="en"><head>
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+		<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="search.js"></script>
 </head>
 <body class="wp-singular page-template-default page page-id-13 wp-embed-responsive wp-theme-pubassembler is-block-theme customizer-styles-applied jetpack-reblog-enabled has-marketing-bar has-marketing-bar-theme-assembler">	
 <meta content="width=device-width, initial-scale=1" name="viewport">
@@ -57,9 +58,24 @@
 </style>
 
 
+<style>
+table {
+  margin: 0 auto; 
+  
+  border-collapse: collapse; 
+  
+  width: 80%; 
+}
 
+th, td {
+  border: 1px solid #333; 
+  
+  padding: 10px; 
+  
 
-
+  text-align: center; 
+}
+</style>
 
 <style class="wp-fonts-local">
 @font-face{font-family:Inter;font-style:normal;font-weight:100 800;font-display:fallback;src:url('https://s0.wp.com/wp-content/themes/pub/assembler/assets/fonts/inter/InterVariable.woff2') format('woff2');font-stretch:normal;}
@@ -90,8 +106,8 @@
     <div class="entry-content wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained">
         <form role="search" method="get" action="https://himt27.github.io/" class="wp-block-search__button-outside wp-block-search__text-button wp-block-search"><label class="wp-block-search__label" for="wp-block-search__input-2">Search</label>
             <div class="wp-block-search__inside-wrapper">
-                <input class="wp-block-search__input" id="wp-block-search__input-2" placeholder="Search for perfumes" type="search" id="search" required="">
-            <button aria-label="Search" class="wp-block-search__button wp-element-button" type="submit">Search
+                <input class="wp-block-search__input" id="search" placeholder="Search for perfumes" type="search" id="search" required="">
+            <button aria-label="Search" class="wp-block-search__button wp-element-button" type="button" onclick="searchData()">Search
 
         </button>
         </div>
@@ -101,53 +117,15 @@
 <div class="wp-block-group alignfull has-global-padding is-content-justification-center is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)">
 <div class="wp-block-columns alignwide is-layout-flex wp-container-core-columns-is-layout-a3cd5189 wp-block-columns-is-layout-flex">
 <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
-<figure class="wp-block-image size-full"><img src="https://m.media-amazon.com/images/I/717JT7fngML.jpg" alt="" style="aspect-ratio:0.75;object-fit:cover;width:190px;height:auto">
-<h3 style="padding-left: 10%;" id="perfume1">Perfume1</h3>
-</figure>
-</div>
+<table id="perfumes">
+<tr id="tableLabel">
+<td>Name</td>
+<td>Description</td>
+<td>Price</td>
+<td>Add to cart</td>
+</tr>
 
-
-
-<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
-<figure class="wp-block-image size-full"><img src="https://m.media-amazon.com/images/I/717JT7fngML.jpg" alt="" style="aspect-ratio:0.75;object-fit:cover;width:190px;height:auto">
-<h3 style="padding-left: 10%;" id="perfume2">Perfume2</h3>
-</figure>
-</div>
-
-
-
-<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
-<figure class="wp-block-image size-full"><img src="https://m.media-amazon.com/images/I/717JT7fngML.jpg" alt="" class="wp-image-16531" style="aspect-ratio:0.75;object-fit:cover;width:190px;height:auto">
-<h3 style="padding-left: 10%;" id="perfume3">Perfume3</h3>
-</figure>
-</div>
-</div>
-</div>
-
-
-
-<div class="wp-block-group alignfull has-global-padding is-content-justification-center is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)">
-<div class="wp-block-columns alignwide is-layout-flex wp-container-core-columns-is-layout-a3cd5189 wp-block-columns-is-layout-flex">
-<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
-<figure class="wp-block-image size-full is-resized"><img src="https://m.media-amazon.com/images/I/717JT7fngML.jpg" alt="" style="aspect-ratio:0.75;object-fit:cover;width:190px;height:auto">
-<h3 style="padding-left: 10%;" id="perfume4">Perfume4</h3>
-</figure>
-</div>
-
-
-
-<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
-<figure class="wp-block-image size-full is-resized"><img src="https://m.media-amazon.com/images/I/717JT7fngML.jpg" alt="" style="aspect-ratio:0.75;object-fit:cover;width:190px;height:auto">
-<h3 style="padding-left: 10%;" id="perfume5">Perfume5</h3>
-</figure>
-</div>
-
-
-
-<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
-<figure class="wp-block-image size-full is-resized"><img src="https://m.media-amazon.com/images/I/717JT7fngML.jpg" alt="" style="aspect-ratio:0.75;object-fit:cover;width:190px;height:auto">
-<h3 style="padding-left: 10%;" id="perfume6">Perfume6</h3>
-</figure>
+</table>
 </div>
 </div>
 </div>
