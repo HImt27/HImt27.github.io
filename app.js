@@ -64,9 +64,11 @@ function updateCartQty(id, delta) {
 
 function getCartTotals() {
   const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const hasSubscription = state.cart.some((item) => item.id.startsWith("sub-"));
+  const shipping = subtotal === 0 || hasSubscription || subtotal >= 59 ? 0 : 8.95;
   const tax = subtotal * 0.06625; // NJ sales tax
-  const total = subtotal + tax;
-  return { subtotal, tax, total };
+  const total = subtotal + shipping + tax;
+  return { subtotal, shipping, tax, total };
 }
 
 function renderCart() {
@@ -263,8 +265,9 @@ function updateAccountBadge() {
 function openPaymentModal() {
   if (state.cart.length === 0) return;
   toggleCartDrawer(false);
-  const { subtotal, tax, total } = getCartTotals();
+  const { subtotal, shipping, tax, total } = getCartTotals();
   document.getElementById("paySubtotal").textContent = `$${subtotal.toFixed(2)}`;
+  document.getElementById("payShipping").textContent = shipping === 0 ? "FREE" : `$${shipping.toFixed(2)}`;
   document.getElementById("payTax").textContent = `$${tax.toFixed(2)}`;
   document.getElementById("payTotal").textContent = `$${total.toFixed(2)}`;
 
@@ -516,6 +519,20 @@ async function init() {
   });
   document.getElementById("closeLegalModal")?.addEventListener("click", () => {
     document.getElementById("legalModal")?.classList.add("hidden");
+  });
+  document.getElementById("legalTabs")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-legal-tab]");
+    if (!btn) return;
+    const target = btn.getAttribute("data-legal-tab");
+    document.querySelectorAll("[data-legal-tab]").forEach((el) => {
+      const active = el.getAttribute("data-legal-tab") === target;
+      el.className = active
+        ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1C1F26] text-white"
+        : "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8F6F2] text-[#5E6472] hover:text-[#1C1F26]";
+    });
+    document.querySelectorAll("[data-legal-panel]").forEach((panel) => {
+      panel.classList.toggle("hidden", panel.getAttribute("data-legal-panel") !== target);
+    });
   });
 
   document.getElementById("newsletterForm")?.addEventListener("submit", (e) => {
