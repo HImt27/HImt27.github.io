@@ -15,15 +15,16 @@ async function searchData() {
         console.error('Error:', error.message);
     } else {
         console.log('Table Data:', data);
+        fillTable(data);
     }
 
-    fillTable(data);
+    
 }
 function fillTable(data) {
-    table = document.getElementById("perfumes");
+   let table = document.getElementById("perfumes");
 
-    for (let i = 1; i < table.rows.length; i++) {
-        table.deleteRow(i);
+    while(table.rows.length>1){
+        table.deleteRow(1);
     }
     for (let i = 0; i < data.length; i++) {
         let row = table.insertRow();
